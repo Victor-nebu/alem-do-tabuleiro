@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nunca Mais Perca · Além do Tabuleiro</title>
+<meta name="description" content="O padrão que decide quase toda partida de xadrez, e a única ordem que você precisa seguir. E-book ilustrado, lance a lance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--bg2:#0b0b0c;--card:#0f0f11;--linha:rgba(255,255,255,.09);--texto:#f4f4f2;--suave:#a3a3a3;--apagado:#5c5c5c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--texto);font-family:"Inter Tight",system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:0}
+.kick{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--suave);font-weight:600}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1}
+section{position:relative}
+.p{padding:130px 0}
+.grad{background:linear-gradient(100deg,#fff 0%,#9a9a9a 45%,#fff 70%,#bdbdbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:brilho 6s linear infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+.sub-sublinhado{background-image:linear-gradient(90deg,#fff,#777);background-size:100% 2px;background-repeat:no-repeat;background-position:0 100%}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.cheia{background:rgba(5,5,5,.78);backdrop-filter:blur(14px);border-color:var(--linha)}
+nav .wrap{display:flex;align-items:center;gap:34px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo i{font-style:normal;font-size:26px;line-height:1;font-family:"Segoe UI Symbol","DejaVu Sans",serif}
+nav .links{display:flex;gap:28px;font-size:15px;color:var(--suave)}
+nav .links a:hover{color:#fff}
+nav .cta-min{margin-left:auto}
+
+/* ---------- botão com peça ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 30px 0 34px;border-radius:999px;background:#f4f4f2;color:#050505;
+  font-weight:700;font-size:17px;letter-spacing:-.01em;overflow:hidden;cursor:pointer;border:0;
+  box-shadow:0 0 0 6px rgba(255,255,255,.06),0 18px 50px -18px rgba(255,255,255,.45);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 8px rgba(255,255,255,.09),0 24px 60px -16px rgba(255,255,255,.6)}
+.btn .lugar{position:relative;width:26px;height:30px;display:inline-block}
+.btn .seta,.btn .peca{position:absolute;left:0;right:0;text-align:center;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.btn .seta{top:3px;font-size:20px}
+.btn .peca{top:-2px;font-size:30px;line-height:1;font-family:"Segoe UI Symbol","DejaVu Sans",serif;transform:translateY(46px);opacity:0}
+.btn:hover .seta{transform:translateX(30px);opacity:0}
+.btn:hover .peca{transform:translateY(0);opacity:1}
+.btn.peq{height:46px;padding:0 20px 0 24px;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.05)}
+.btn.peq .lugar{width:20px;height:24px}.btn.peq .peca{font-size:24px}.btn.peq .seta{font-size:16px;top:2px}
+.preco-linha{margin-top:16px;font-size:15px;color:var(--suave)}
+.preco-linha b{color:#fff;font-size:22px;font-weight:800;margin-right:6px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding-top:90px}
+.palco{position:relative;height:clamp(520px,86vh,720px)}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;z-index:2}
+.palco canvas:active{cursor:grabbing}
+/* feixe de luz de cima: miolo mais forte, bordas que somem devagar, poça de luz no chão */
+.cone{position:absolute;left:50%;top:-6%;width:64%;height:92%;transform:translateX(-50%);z-index:0;pointer-events:none;filter:blur(16px)}
+.cone::before{content:"";position:absolute;inset:0;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);
+  -webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent);
+  background:
+    radial-gradient(60% 55% at 50% 0%,rgba(255,252,245,.22),rgba(255,252,245,0) 70%),
+    linear-gradient(90deg,transparent 0%,rgba(255,255,255,.035) 22%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.035) 78%,transparent 100%),
+    linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.045) 60%,rgba(255,255,255,.015) 85%,transparent 100%)}
+.cone::after{content:"";position:absolute;left:50%;top:-3%;width:26%;height:9%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,.14) 50%,transparent)}
+.poca{position:absolute;left:50%;top:80%;width:62%;height:16%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,252,245,.26),rgba(255,252,245,.1) 45%,rgba(255,252,245,.03) 75%,transparent);filter:blur(6px);
+  animation:respira 5.71s ease-in-out infinite}
+@keyframes respira{50%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}}
+.dial{position:absolute;left:50%;top:80%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%) perspective(900px) rotateX(72deg);z-index:1;pointer-events:none;opacity:.22;
+  -webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%)}
+.dial .giraTab{width:100%;height:100%;animation:gira 50s linear infinite;
+  background:repeating-conic-gradient(#f4f4f2 0 25%,transparent 0 50%) 0 0/25% 25%;outline:2px solid rgba(255,255,255,.6);outline-offset:6px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.dica{position:absolute;bottom:2%;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3em;color:var(--apagado);z-index:3;pointer-events:none}
+.hero .txt .marca{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.hero .txt .marca i{font-style:normal;font-size:44px;line-height:1;font-family:"Segoe UI Symbol","DejaVu Sans",serif}
+.hero .txt .marca small{display:block;font-size:11px;letter-spacing:.5em;color:var(--suave);font-weight:600}
+.hero .txt .marca b{font-size:26px;letter-spacing:-.03em}
+.hero h1{font-size:clamp(52px,6.6vw,96px)}
+.hero h1 .serif{font-size:1.08em}
+.hero p.lead{margin:26px 0 30px;color:var(--suave);font-size:20px;max-width:540px}
+.hero p.lead b{color:#fff;font-weight:600}
+.fluxo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:15px;font-weight:600;margin-bottom:34px}
+.fluxo span.s{color:var(--apagado);font-weight:400}
+.selo{margin-top:30px;display:inline-flex;align-items:center;gap:16px;border:1px solid var(--linha);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));border-radius:18px;padding:14px 18px 14px 14px}
+.selo .n{width:58px;height:58px;border-radius:12px;background:#f4f4f2;color:#050505;display:grid;place-items:center;font-weight:800;font-size:26px;letter-spacing:-.04em}
+.selo b{display:block;font-size:16px}
+.selo span{font-size:14px;color:var(--suave)}
+
+/* ---------- faixa ---------- */
+.fita{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.fita .trilho{display:flex;width:max-content;animation:corre 38s linear infinite}
+.fita span{font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:#d6d6d6}
+.fita i{font-style:normal;margin:0 34px;color:var(--apagado);font-family:"Segoe UI Symbol","DejaVu Sans",serif}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ---------- padrão ---------- */
+.padrao{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.padrao h2{font-size:clamp(40px,4.6vw,66px)}
+.padrao p{color:var(--suave);font-size:19px;margin-top:22px;max-width:520px}
+.padrao p b{color:#fff}
+.ordem{margin-top:34px;border-left:2px solid #fff;padding:6px 0 6px 22px}
+.ordem div{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:6px 0}
+.ordem div span{color:var(--apagado);font-weight:500;margin-right:12px}
+.tab{aspect-ratio:1;width:100%;max-width:520px;margin-left:auto;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:14px;overflow:visible;container-type:inline-size;
+  box-shadow:0 0 0 1px var(--linha),0 50px 120px -40px rgba(255,255,255,.18)}
+.tab>div:nth-child(1){border-top-left-radius:14px}.tab>div:nth-child(8){border-top-right-radius:14px}
+.tab>div:nth-child(57){border-bottom-left-radius:14px}.tab>div:nth-child(64){border-bottom-right-radius:14px}
+.tab div{position:relative;display:grid;place-items:center;font-size:clamp(28px,4.4vw,56px);font-size:9.4cqw;line-height:1;font-family:"Segoe UI Symbol","DejaVu Sans",serif;user-select:none}
+.tab .pc{position:relative;z-index:2;cursor:grab;touch-action:none;display:block;will-change:transform}
+.tab .pc.pega{cursor:grabbing;z-index:50;filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
+.tab div:has(.pega){z-index:40}
+.tab .cl{background:#d9d9d6}.tab .es{background:#6f6f6c}
+.tab .pb{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 2px 3px rgba(0,0,0,.6)}
+.tab .pp{color:#0a0a0a}
+.tab .solta::after{content:"";position:absolute;inset:8%;border-radius:50%;border:3px solid #fff;box-shadow:0 0 22px rgba(255,255,255,.9);animation:pulso 1.6s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(.82);opacity:.5}50%{transform:scale(1);opacity:1}}
+.tab-leg{max-width:520px;margin:14px 0 0 auto;font-size:14px;color:var(--suave);text-align:right}
+
+/* ---------- três cartas ---------- */
+.centro{text-align:center}
+.centro h2{font-size:clamp(42px,5vw,72px)}
+.centro p.l{color:var(--suave);max-width:560px;margin:20px auto 0}
+.cartas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px}
+.carta{border:1px solid var(--linha);border-radius:22px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));transition:transform .4s,border-color .4s;perspective:900px}
+.carta:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.22)}
+.carta .topo{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 12px;font-size:14px;font-weight:700}
+.carta .topo i{font-style:normal;color:var(--apagado);letter-spacing:.2em;font-size:12px}
+.carta .img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#000;position:relative}
+.carta .img img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform .8s}
+.carta:hover .img img{filter:grayscale(0);transform:scale(1.04)}
+.carta h3{font-size:24px;padding:20px 12px 6px}
+.carta p{color:var(--suave);font-size:16px;padding:0 12px 14px;line-height:1.5}
+
+/* ---------- por dentro ---------- */
+.galeria{display:flex;gap:28px;justify-content:center;margin-top:70px;perspective:1400px;flex-wrap:wrap}
+.galeria figure{width:230px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.galeria figure:nth-child(odd){transform:rotateY(14deg) translateY(20px)}
+.galeria figure:nth-child(even){transform:rotateY(-14deg)}
+.galeria figure:hover{transform:rotateY(0) translateY(-14px) scale(1.04);z-index:2}
+.galeria img{width:100%;border-radius:12px;display:block;box-shadow:0 0 0 1px var(--linha),0 40px 80px -30px rgba(0,0,0,.9)}
+.galeria figcaption{font-size:14px;color:var(--suave);margin-top:14px;text-align:center}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:80px;border:1px solid var(--linha);border-radius:22px;overflow:hidden}
+.passos div{padding:34px;border-right:1px solid var(--linha)}
+.passos div:last-child{border-right:0}
+.passos b{display:block;font-size:13px;letter-spacing:.3em;color:var(--apagado);margin-bottom:14px}
+.passos h3{font-size:26px;margin-bottom:10px}
+.passos p{color:var(--suave);font-size:16px}
+
+/* ---------- bônus ---------- */
+.bonus{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center;border:1px solid var(--linha);border-radius:28px;padding:56px;
+  background:radial-gradient(80% 120% at 0% 0%,rgba(255,255,255,.07),transparent 60%),var(--bg2)}
+.bonus img{width:100%;max-width:330px;border-radius:12px;display:block;margin:0 auto;box-shadow:0 0 0 1px var(--linha),0 50px 100px -30px rgba(0,0,0,.9);transform:rotate(-3deg)}
+.bonus h2{font-size:clamp(38px,4vw,58px)}
+.bonus ul{list-style:none;margin:26px 0;display:grid;gap:12px}
+.bonus li{display:flex;gap:14px;font-size:17px;color:#ddd}
+.bonus li i{font-style:normal;font-family:"Segoe UI Symbol","DejaVu Sans",serif;color:#fff;width:22px;flex:none}
+.tag{display:inline-block;border:1px solid var(--linha);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--suave);margin-bottom:18px}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:60px auto 0}
+.faq details{border-bottom:1px solid var(--linha);padding:24px 4px}
+.faq summary{list-style:none;cursor:pointer;font-size:21px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;color:var(--suave);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--suave);margin-top:12px;font-size:17px}
+
+/* ---------- comprar ---------- */
+.comprar{padding:170px 0 120px;overflow:hidden;text-align:center}
+.chao{position:absolute;left:50%;top:38%;width:1500px;height:1500px;transform:translateX(-50%) perspective(900px) rotateX(64deg);pointer-events:none;opacity:.16;
+  background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/187.5px 187.5px;
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 78%);mask:radial-gradient(closest-side,#000 30%,transparent 78%)}
+.comprar .wrap{position:relative;z-index:2}
+.comprar h2{font-size:clamp(48px,6vw,92px)}
+.oferta{margin:50px auto 0;max-width:560px;border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:44px 40px 40px;background:rgba(10,10,11,.82);backdrop-filter:blur(8px)}
+.oferta .capinha{display:flex;gap:18px;align-items:center;text-align:left;margin-bottom:28px}
+.oferta .capinha img{width:84px;border-radius:6px;box-shadow:0 0 0 1px var(--linha)}
+.oferta .capinha b{display:block;font-size:20px}
+.oferta .capinha span{color:var(--suave);font-size:15px}
+.oferta ul{list-style:none;text-align:left;display:grid;gap:10px;margin-bottom:30px;font-size:16px;color:#ddd}
+.oferta li::before{content:"✓";margin-right:12px;color:#fff;font-weight:800}
+.valor{font-size:74px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.valor small{font-size:24px;vertical-align:top;margin-right:6px;letter-spacing:0}
+.oferta .ou{color:var(--suave);font-size:15px;margin:8px 0 28px}
+.exercito{display:flex;justify-content:center;gap:clamp(4px,1.4vw,18px);margin-top:46px;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(30px,4.6vw,58px);line-height:1}
+.exercito span{color:#f4f4f2;opacity:.85;transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .3s;cursor:default;text-shadow:0 10px 30px rgba(255,255,255,.25)}
+.exercito span:hover{transform:translateY(-14px);opacity:1}
+.exercito.peoes{margin-top:8px;font-size:clamp(24px,3.6vw,46px)}
+.exercito.peoes span{opacity:.45}
+.garantia{margin-top:30px;font-size:14px;color:var(--suave)}
+footer{border-top:1px solid var(--linha);padding:40px 0;color:var(--apagado);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ---------- aparecer ---------- */
+.rev{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rev.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav .links{display:none}
+  .hero{grid-template-columns:1fr;padding-top:96px;gap:0;text-align:left}
+  .palco{height:520px;order:-1}
+  .padrao,.bonus{grid-template-columns:1fr;gap:44px}
+  .bonus{padding:34px 24px}
+  .cartas,.passos{grid-template-columns:1fr}
+  .passos div{border-right:0;border-bottom:1px solid var(--linha)}
+  .tab{margin:0 auto}.tab-leg{margin:14px auto 0;text-align:center}
+  .galeria figure{width:42%}
+  .p{padding:90px 0}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#topo"><i>&#9822;&#xFE0E;</i>Além do Tabuleiro</a>
+  <div class="links"><a href="#padrao">O padrão</a><a href="#livro">O livro</a><a href="#faq">Dúvidas</a></div>
+  <a class="btn peq cta-min" href="#comprar">Quero o meu <span class="lugar"><span class="seta">→</span><span class="peca"></span></span></a>
+</div></nav>
+
+<!-- HERO -->
+<section id="topo" class="wrap hero">
+  <div class="palco" id="palco">
+    <div class="cone"></div><div class="poca"></div>
+    <div class="dial"><div class="giraTab"></div></div>
+    <div class="dica">ARRASTE PARA GIRAR</div>
+  </div>
+  <div class="txt">
+    <div class="marca"><i>&#9822;&#xFE0E;</i><div><small>ALÉM DO</small><b>Tabuleiro</b></div></div>
+    <h1>Nunca mais<br><span class="serif grad">perca.</span></h1>
+    <p class="lead">Eu estudei as partidas dos mestres e vi o mesmo padrão em quase todas as vitórias. Neste e-book eu te mostro qual é, <b>lance a lance</b>, e o que fazer na próxima partida.</p>
+    <div class="fluxo"><span>Ache a peça solta</span><span class="s">⟶</span><span>Faça isso</span><span class="s">⟶</span><span>Não faça aquilo</span><span class="s">⟶</span><span>Ganhe</span></div>
+    <a class="btn comprar-link" href="#comprar">Quero nunca mais perder <span class="lugar"><span class="seta">→</span><span class="peca"></span></span></a>
+    <div class="preco-linha"><b class="preco">R$ 27,90</b> pagamento único · acesso imediato</div>
+  </div>
+</section>
+
+<div class="fita"><div class="trilho" id="fita"></div></div>
+
+<!-- PADRÃO -->
+<section id="padrao" class="p"><div class="wrap padrao">
+  <div class="rev">
+    <div class="kick">O padrão</div>
+    <h2 style="margin-top:18px">Peça solta <span class="serif">cai.</span></h2>
+    <p>Quase toda partida é decidida por <b>uma peça sem defesa</b>. Garfo, cravada, xeque-mate: tudo começa nela. O Grande Mestre John Nunn resumiu isso numa frase: peças soltas caem.</p>
+    <p>Você não perde por falta de estudo. Perde porque olha para o lugar errado.</p>
+    <div class="ordem">
+      <div><span>01</span>Ache a peça solta dele.</div>
+      <div><span>02</span>Olhe as suas.</div>
+    </div>
+  </div>
+  <div class="rev">
+    <div class="tab" id="tab"></div>
+    <div class="tab-leg">As peças pulsando estão soltas. A dama em b3 ataca as duas.</div>
+  </div>
+</div></section>
+
+<!-- TRÊS PARTES -->
+<section id="livro" class="p" style="padding-top:40px"><div class="wrap">
+  <div class="centro rev">
+    <div class="kick">O livro</div>
+    <h2 style="margin-top:18px">Três partes.<br><span class="serif grad">Uma ordem.</span></h2>
+    <p class="l">Pouco texto e muito tabuleiro. Você lê numa tarde e joga diferente no mesmo dia.</p>
+  </div>
+  <div class="cartas">
+    <div class="carta rev"><div class="topo">Parte 1<i>♞ ♝ ♛</i></div><div class="img"><img src="img/p-partida.jpg" alt="Página de golpe do e-book"></div>
+      <h3>Faça isso</h3><p>Seis golpes que aparecem sozinhos quando você procura a peça solta: garfo, espeto, descoberto e mais.</p></div>
+    <div class="carta rev"><div class="topo">Parte 2<i>♚ ♜ ♟</i></div><div class="img"><img src="img/p-mate.jpg" alt="Página de erro do e-book"></div>
+      <h3>Nunca faça isso</h3><p>Quatro erros que entregam a partida. E quando ele cometer, o mate que você dá.</p></div>
+    <div class="carta rev"><div class="topo">A prova<i>♔ ♕ ♖</i></div><div class="img"><img src="img/p-cola.jpg" alt="Folha de cola do e-book"></div>
+      <h3>Mestres, desafio e cola</h3><p>A partida de Morphy em 1858, um desafio de 7 dias e uma folha de cola para deixar do lado do tabuleiro.</p></div>
+  </div>
+
+  <div class="galeria rev">
+    <figure><img src="img/capa.jpg" alt="Capa"><figcaption>A capa</figcaption></figure>
+    <figure><img src="img/p-ordem.jpg" alt="A ordem"><figcaption>A ordem</figcaption></figure>
+    <figure><img src="img/p-lances.jpg" alt="Lance a lance"><figcaption>Lance a lance</figcaption></figure>
+    <figure><img src="img/p-partida.jpg" alt="Na partida"><figcaption>Na partida</figcaption></figure>
+  </div>
+
+  <div class="passos rev">
+    <div><b>01 · A IDEIA</b><h3>Uma frase</h3><p>O golpe explicado do jeito mais curto possível, com uma ilustração.</p></div>
+    <div><b>02 · LANCE A LANCE</b><h3>A partida inteira</h3><p>Um tabuleiro para cada lance, do primeiro até o erro dele.</p></div>
+    <div><b>03 · NA PARTIDA</b><h3>Ele jogou. Você joga.</h3><p>O erro dele em vermelho, o seu lance em verde e a peça solta marcada.</p></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" class="p" style="padding-top:40px"><div class="wrap">
+  <div class="centro rev"><div class="kick">Dúvidas</div><h2 style="margin-top:18px">Antes de <span class="serif">jogar</span></h2></div>
+  <div class="faq rev">
+    <details><summary>Serve para quem está começando?</summary><p>Sim. Tem uma página que ensina a ler as jogadas e cada golpe vem desenhado no tabuleiro. Se você sabe mexer as peças, consegue usar.</p></details>
+    <details><summary>E para quem já joga online?</summary><p>É para você também. O padrão da peça solta é o que mais decide partidas de até uns 1500 de rating, e a folha de cola ajuda a não esquecer no meio do jogo.</p></details>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento chega um e-mail com o acesso. O e-book é um PDF que você abre no celular, no tablet ou no computador.</p></details>
+    <details><summary>É curso em vídeo?</summary><p>Não. É um e-book ilustrado, feito para ler rápido. Os vídeos gratuitos estão no canal Além do Tabuleiro.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso pela própria plataforma de pagamento e recebe o dinheiro de volta.</p></details>
+  </div>
+</div></section>
+
+<!-- COMPRAR -->
+<section id="comprar" class="comprar">
+  <div class="chao"></div>
+  <div class="wrap">
+    <div class="kick rev">Sua vez de jogar</div>
+    <h2 class="rev" style="margin-top:18px">Xeque-<span class="serif grad">mate.</span></h2>
+    <div class="oferta rev">
+      <div class="capinha"><img src="img/capa.jpg" alt=""><div><b>Nunca Mais Perca</b><span>E-book ilustrado · PDF</span></div></div>
+      <ul>
+        <li>O padrão da peça solta e a ordem para todo lance</li>
+        <li>6 golpes e 4 mates, lance a lance</li>
+        <li>A partida de Morphy, desafio de 7 dias e folha de cola</li>
+        <li>Acesso imediato, para ler no celular</li>
+      </ul>
+      <div class="valor"><small>R$</small><span class="preco-num">27,90</span></div>
+      <div class="ou">pagamento único</div>
+      <a class="btn comprar-link" href="#">Quero nunca mais perder <span class="lugar"><span class="seta">→</span><span class="peca"></span></span></a>
+      <div class="garantia">7 dias de garantia · pagamento seguro pela Kiwify</div>
+    </div>
+    <div class="exercito rev" id="exercito"></div>
+    <div class="exercito peoes rev" id="peoes"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Além do Tabuleiro</span><span>Este produto não garante resultados. Xadrez se aprende jogando.</span></div></footer>
+
+<script>
+// ---------- configuração ----------
+const CHECKOUT = "#";          // link do checkout da Kiwify
+document.querySelectorAll(".comprar-link").forEach(a => { if (CHECKOUT !== "#") a.href = CHECKOUT; });
+
+// peça que sobe no botão
+const PECAS = ["♔","♕","♖","♗","♘","♙","♚","♛","♜","♝","♞","♟"];
+document.querySelectorAll(".btn").forEach(b => {
+  const p = b.querySelector(".peca");
+  const troca = () => { p.textContent = PECAS[Math.floor(Math.random() * PECAS.length)] + "︎"; };
+  troca(); b.addEventListener("mouseenter", troca); b.addEventListener("touchstart", troca, {passive: true});
+});
+
+// nav
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("cheia", scrollY > 30), {passive: true});
+
+// fita
+const frases = ["Peça solta cai", "Ache a peça solta", "Lance a lance", "Garfo · Espeto · Descoberto", "Mate de Légal", "Morphy, 1858", "Nunca mais perca"];
+const g = ["♞","♛","♜","♝","♚","♟"];
+let s = ""; for (let k = 0; k < 2; k++) frases.forEach((f, i) => s += `<span>${f}</span><i>${g[i % g.length]}&#xFE0E;</i>`);
+document.getElementById("fita").innerHTML = s;
+
+// exército
+const fileira = ["♜","♞","♝","♛","♚","♝","♞","♜"];
+document.getElementById("exercito").innerHTML = fileira.map(c => `<span>${c}&#xFE0E;</span>`).join("");
+document.getElementById("peoes").innerHTML = Array(8).fill('<span>♟&#xFE0E;</span>').join("");
+
+// tabuleiro da seção "padrão": Morphy 1858 depois de 7.Db3 (f7 e b7 soltos)
+const FEN = "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R";
+const solta = new Set(["f7", "b7"]);
+const SIMB = {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟",K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+let html = "";
+FEN.split("/").forEach((lin, r) => {
+  let c = 0;
+  for (const ch of lin) {
+    if (/\d/.test(ch)) { for (let k = 0; k < +ch; k++) { html += `<div class="${(r + c) % 2 ? "es" : "cl"}"></div>`; c++; } continue; }
+    const casa = "abcdefgh"[c] + (8 - r);
+    html += `<div class="${(r + c) % 2 ? "es" : "cl"} ${ch === ch.toUpperCase() ? "pb" : "pp"} ${solta.has(casa) ? "solta" : ""}">${SIMB[ch]}&#xFE0E;</div>`; c++;
+  }
+});
+document.getElementById("tab").innerHTML = html;
+
+// peças arrastáveis: mexe, solta e ela volta para a casa dela
+document.querySelectorAll("#tab .pb, #tab .pp").forEach(casa => {
+  const p = document.createElement("span"); p.className = "pc"; p.innerHTML = casa.innerHTML; casa.innerHTML = ""; casa.appendChild(p);
+  let x0, y0, id = null;
+  p.addEventListener("pointerdown", e => {
+    id = e.pointerId; p.setPointerCapture(id); x0 = e.clientX; y0 = e.clientY;
+    p.classList.add("pega"); p.style.transition = "none"; e.preventDefault();
+  });
+  p.addEventListener("pointermove", e => { if (e.pointerId !== id) return; p.style.transform = `translate(${e.clientX - x0}px,${e.clientY - y0}px) scale(1.18)`; });
+  const solta = e => {
+    if (e.pointerId !== id) return; id = null; p.classList.remove("pega");
+    p.style.transition = "transform .45s cubic-bezier(.3,1.5,.5,1)"; p.style.transform = "";
+  };
+  p.addEventListener("pointerup", solta); p.addEventListener("pointercancel", solta);
+});
+
+// aparecer ao rolar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll(".rev").forEach(el => io.observe(el));
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const palco = document.getElementById("palco");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+palco.appendChild(renderer.domElement);
+
+const cena = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+cam.position.set(0, 0.2, 11);
+const pm = new THREE.PMREMGenerator(renderer);
+cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// luz de cima, quase vertical: o topo do livro/peça acende e a frente escurece aos poucos para baixo
+const topo = new THREE.SpotLight(0xfff8ee, 140, 20, 0.42, 0.75, 2); topo.position.set(0, 7.5, 1.6); cena.add(topo, topo.target);
+const recorte = new THREE.DirectionalLight(0xffffff, 0.6); recorte.position.set(-3, 2, -4); cena.add(recorte);   // contorno por trás
+const varre = new THREE.PointLight(0xffffff, 0, 8); cena.add(varre);       // a luz que passa
+cena.add(new THREE.AmbientLight(0xffffff, 0.25));
+
+const raiz = new THREE.Group(); cena.add(raiz);     // flutua
+const giro = new THREE.Group(); raiz.add(giro);     // gira com o mouse
+
+// ---------- a carta (e-book) ----------
+const tl = new THREE.TextureLoader();
+const capa = tl.load("img/capa.jpg"); capa.colorSpace = THREE.SRGBColorSpace; capa.anisotropy = 8;
+const W = 1.9, H = 3.38, D = 0.26;   // livro com espessura de livro de verdade
+function tela(w, h, desenha) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const pinta = () => { x.clearRect(0, 0, w, h); desenha(x, w, h); t.needsUpdate = true; };
+  pinta(); document.fonts.ready.then(pinta); return t;
+}
+function quebra(x, txt, cx, y, larg, alt) {
+  const pal = txt.split(" "); let lin = "";
+  for (const p of pal) { const t = lin ? lin + " " + p : p; if (x.measureText(t).width > larg) { x.fillText(lin, cx, y); y += alt; lin = p; } else lin = t; }
+  x.fillText(lin, cx, y); return y + alt;
+}
+// contracapa: sinopse, tópicos, autor, código de barras
+const verso = () => tela(1080, 1920, (x, w, h) => {
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#141414"); g.addColorStop(1, "#060606");
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) if ((i + j) % 2) { x.fillStyle = "rgba(255,255,255,.035)"; x.fillRect(140 + i * 100, 560 + j * 100, 100, 100); }
+  x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 3; x.strokeRect(70, 70, w - 140, h - 140);
+  x.textAlign = "center"; x.fillStyle = "rgba(244,244,242,.6)"; x.font = "600 30px 'Inter Tight', sans-serif";
+  x.fillText("A L É M   D O   T A B U L E I R O", w / 2, 190);
+  x.fillStyle = "#f4f4f2"; x.font = "italic 76px 'Instrument Serif', Georgia, serif";
+  x.fillText("Você perde porque", w / 2, 330); x.fillText("não olha.", w / 2, 420);
+  x.fillStyle = "rgba(244,244,242,.75)"; x.font = "400 34px 'Inter Tight', sans-serif";
+  let y = quebra(x, "Estudei as partidas dos grandes mestres e achei um padrão: quase toda partida é decidida por uma peça que ficou sozinha. Este livro te dá a ordem para achar essa peça antes do seu adversário.", w / 2, 530, 800, 50);
+  x.textAlign = "left"; x.font = "500 34px 'Inter Tight', sans-serif"; y += 40;
+  for (const b of ["A ordem de 3 perguntas antes de cada lance", "6 golpes que ganham peça de graça", "4 xeques-mates que se repetem sempre", "Lance a lance, com o erro dele marcado"]) {
+    x.fillStyle = "#f4f4f2"; x.font = "34px 'Segoe UI Symbol', serif"; x.fillText("♟", 170, y);
+    x.font = "500 34px 'Inter Tight', sans-serif"; x.fillText(b, 225, y); y += 68;
+  }
+  x.textAlign = "center"; x.fillStyle = "#f4f4f2"; x.font = "200px 'Segoe UI Symbol', serif"; x.fillText("♞", w / 2, 1500);
+  x.fillStyle = "rgba(255,255,255,.2)"; x.fillRect(140, 1600, w - 280, 2);
+  x.textAlign = "left"; x.fillStyle = "#f4f4f2"; x.font = "700 40px 'Inter Tight', sans-serif"; x.fillText("ALÉM DO TABULEIRO", 140, 1690);
+  x.fillStyle = "rgba(244,244,242,.7)"; x.font = "400 34px 'Inter Tight', sans-serif"; x.fillText("Autor: Pedro", 140, 1745);
+  // código de barras
+  x.fillStyle = "#f4f4f2"; x.fillRect(700, 1640, 240, 150); x.fillStyle = "#111";
+  let bx = 715; for (let i = 0; bx < 925; i++) { const lw = [2, 4, 2, 6, 3, 2, 5][i % 7]; x.fillRect(bx, 1652, lw, 104); bx += lw + [3, 2, 4, 2][i % 4]; }
+  x.font = "500 18px monospace"; x.textAlign = "center"; x.fillText("978 65 0000 000 0", 820, 1780);
+});
+// lombada
+const lombada = tela(160, 1920, (x, w, h) => {
+  x.fillStyle = "#0b0b0b"; x.fillRect(0, 0, w, h);
+  x.fillStyle = "rgba(255,255,255,.25)"; x.fillRect(0, 0, 3, h); x.fillRect(w - 3, 0, 3, h);
+  x.save(); x.translate(w / 2, h / 2); x.rotate(Math.PI / 2); x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillStyle = "#f4f4f2"; x.font = "64px 'Bebas Neue', 'Inter Tight', sans-serif"; x.fillText("NUNCA MAIS PERCA", -170, 0);
+  x.fillStyle = "rgba(244,244,242,.6)"; x.font = "600 26px 'Inter Tight', sans-serif"; x.fillText("ALÉM DO TABULEIRO · PEDRO", 560, 0);
+  x.restore(); x.fillStyle = "#f4f4f2"; x.textAlign = "center"; x.font = "70px 'Segoe UI Symbol', serif"; x.fillText("♞", w / 2, 160);
+});
+// miolo (as folhas): listras finas creme
+const folhas = (vertical) => tela(vertical ? 256 : 8, vertical ? 8 : 256, (x, w, h) => {
+  x.fillStyle = "#e9e4d8"; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 256; i += 4) { x.fillStyle = `rgba(120,110,90,${0.15 + Math.random() * 0.2})`; vertical ? x.fillRect(i, 0, 1, h) : x.fillRect(0, i, w, 1); }
+});
+const paginaMat = (v) => new THREE.MeshStandardMaterial({ map: folhas(v), roughness: 0.9 });
+const frente = new THREE.MeshPhysicalMaterial({ map: capa, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15 });
+const tras = new THREE.MeshPhysicalMaterial({ map: verso(), roughness: 0.4, clearcoat: 1 });
+const lomb = new THREE.MeshPhysicalMaterial({ map: lombada, roughness: 0.4, clearcoat: 1 });
+const carta = new THREE.Group();
+// ordem das faces: +x (folhas), -x (lombada), +y, -y (folhas), +z (capa), -z (contracapa)
+const matsLivro = [paginaMat(true), lomb, paginaMat(false), paginaMat(false), frente, tras];
+matsLivro.forEach(m => m.envMapIntensity = 0.4);   // menos luz "de ambiente": quem manda é a luz de cima
+carta.add(new THREE.Mesh(new THREE.BoxGeometry(W, H, D), matsLivro));
+// faixa de luz que passa na carta
+const brilhoMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 } },
+  vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
+  fragmentShader: "uniform float t; varying vec2 v; void main(){ float p = fract(t*.22)*2.6-.8; float d = abs((v.x*.6+v.y*.4) - p); float a = smoothstep(.12,.0,d)*.55; gl_FragColor = vec4(vec3(1.), a); }"
+});
+const brilho = new THREE.Mesh(new THREE.PlaneGeometry(W, H), brilhoMat); brilho.position.z = D / 2 + 0.002; carta.add(brilho);
+const brilho2 = brilho.clone(); brilho2.position.z = -(D / 2 + 0.002); brilho2.rotation.y = Math.PI; carta.add(brilho2);
+
+// ---------- as peças ----------
+const branco = new THREE.MeshPhysicalMaterial({ color: 0xf1efe9, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.3 });
+const preto = new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05 });
+const V = (x, y) => new THREE.Vector2(x, y);
+const BASE = [V(0, 0), V(.66, 0), V(.68, .07), V(.62, .14), V(.52, .18), V(.55, .24), V(.5, .3), V(.42, .34)];
+function lathe(pts) { return new THREE.LatheGeometry([...BASE, ...pts], 72); }
+function bola(cx, cy, r, de, ate, n = 14) { const o = []; for (let i = 0; i <= n; i++) { const a = de + (ate - de) * i / n; o.push(V(Math.max(0, Math.cos(a) * r), cy + Math.sin(a) * r)); } return o; }
+function malha(geos, mat) { const g = new THREE.Group(); geos.forEach(([geo, p]) => { const m = new THREE.Mesh(geo, mat); if (p) m.position.set(...p); g.add(m); }); return g; }
+
+const FAB = {
+  peao: m => malha([[lathe([V(.32, .42), V(.2, .95), V(.34, 1.03), V(.35, 1.09), V(.19, 1.15), ...bola(0, 1.43, .31, -1.15, Math.PI / 2)])]], m),
+  torre: m => {
+    const g = malha([[lathe([V(.4, .4), V(.33, 1.45), V(.48, 1.55), V(.48, 1.92), V(.34, 1.92), V(.34, 1.78), V(0, 1.78)])]], m);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, b = new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .13), m); b.position.set(Math.cos(a) * .41, 2.0, Math.sin(a) * .41); b.rotation.y = -a; g.add(b); }
+    return g;
+  },
+  bispo: m => malha([[lathe([V(.38, .4), V(.21, 1.25), V(.38, 1.33), V(.38, 1.4), V(.2, 1.46), V(.3, 1.62), V(.34, 1.82), V(.27, 2.05), V(.13, 2.2), V(.06, 2.27), ...bola(0, 2.36, .09, -1.2, Math.PI / 2, 8)])]], m),
+  dama: m => {
+    const g = malha([[lathe([V(.42, .4), V(.24, 1.55), V(.44, 1.66), V(.44, 1.73), V(.26, 1.8), V(.42, 2.16), V(.3, 2.16), V(.14, 2.24), V(0, 2.28)])], [new THREE.SphereGeometry(.11, 20, 16), [0, 2.36, 0]]], m);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, s = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 12), m); s.position.set(Math.cos(a) * .4, 2.22, Math.sin(a) * .4); g.add(s); }
+    return g;
+  },
+  rei: m => malha([[lathe([V(.44, .4), V(.26, 1.62), V(.46, 1.74), V(.46, 1.81), V(.28, 1.88), V(.42, 2.24), V(.2, 2.33), V(0, 2.35)])],
+                   [new THREE.BoxGeometry(.12, .5, .12), [0, 2.58, 0]], [new THREE.BoxGeometry(.36, .12, .12), [0, 2.62, 0]]], m),
+  cavalo: m => {
+    const g = malha([[lathe([V(.42, .4), V(.38, .55), V(0, .55)])]], m);
+    const s = new THREE.Shape(); const P = [[-.38, .5], [.38, .5], [.32, .95], [.18, 1.25], [.3, 1.45], [.62, 1.55], [.7, 1.72], [.56, 1.9], [.26, 2.06], [.13, 2.3], [.02, 2.13], [-.2, 2.1], [-.42, 1.76], [-.46, 1.2]];
+    s.moveTo(...P[0]); P.slice(1).forEach(p => s.lineTo(...p)); s.closePath();
+    const geo = new THREE.ExtrudeGeometry(s, { depth: .36, bevelEnabled: true, bevelThickness: .07, bevelSize: .06, bevelSegments: 4 }); geo.translate(0, 0, -.18);
+    g.add(new THREE.Mesh(geo, m)); return g;
+  },
+};
+const TIPOS = Object.keys(FAB);
+
+function novaPeca() {
+  const tipo = TIPOS[Math.floor(Math.random() * TIPOS.length)];
+  const g = FAB[tipo](Math.random() < .55 ? branco : preto);
+  const box = new THREE.Box3().setFromObject(g), h = box.max.y - box.min.y;
+  const k = 3.1 / h; g.scale.setScalar(k); g.position.y = -box.min.y * k - 1.55;
+  const w = new THREE.Group(); w.add(g); return w;
+}
+
+// ---------- ciclo carta -> peça -> carta ----------
+let atual = carta, proxima = null, fase = "parado", tFase = 0, mostraCarta = true;
+giro.add(carta);
+const PARADO = 4.2, PARADO_LIVRO = PARADO * 1.5, TROCA = 1.1;
+let ritmo = 1;   // 1 = normal; 3 = livro de costas, corre de volta para a frente
+function escala(o, s) { o.scale.setScalar(Math.max(s, 0.0001)); }
+
+// ---------- interação ----------
+let arrastando = false, ultX = 0, ultY = 0, velY = 0, rotY = 0.35, rotX = 0, alvoTiltX = 0, alvoTiltY = 0;
+const cv = renderer.domElement;
+cv.addEventListener("pointerdown", e => { arrastando = true; ultX = e.clientX; ultY = e.clientY; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointerup", () => arrastando = false);
+cv.addEventListener("pointercancel", () => arrastando = false);
+cv.addEventListener("pointermove", e => {
+  const r = cv.getBoundingClientRect();
+  alvoTiltY = ((e.clientX - r.left) / r.width - .5) * .7; alvoTiltX = ((e.clientY - r.top) / r.height - .5) * .4;
+  if (arrastando) { const dx = e.clientX - ultX; velY = dx * .012; rotY += velY; rotX = Math.max(-.6, Math.min(.6, rotX + (e.clientY - ultY) * .006)); ultX = e.clientX; ultY = e.clientY; }
+});
+cv.addEventListener("pointerleave", () => { alvoTiltX = alvoTiltY = 0; });
+
+function tamanho() { const w = palco.clientWidth, h = palco.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", tamanho); tamanho();
+
+const relogio = new THREE.Clock(); let tilt = { x: 0, y: 0 };
+renderer.setAnimationLoop(quadro);
+function quadro() {
+  const dt = Math.min(relogio.getDelta(), .05), t = relogio.elapsedTime;
+  // flutua
+  raiz.position.y = .35 + Math.sin(t * 1.1) * .16; raiz.rotation.z = Math.sin(t * .7) * .03;
+  // giro: inércia + volta suave
+  const deCostas = atual === carta && fase === "parado" && Math.cos(rotY) < 0;
+  ritmo += ((deCostas ? 3 : 1) - ritmo) * .12;
+  if (!arrastando) { rotY += velY; velY *= .94; rotY += dt * .25 * ritmo; rotX *= .96; }
+  // a luz de cima acompanha o objeto que sobe e desce
+  topo.target.position.set(0, raiz.position.y + .6, 0); topo.position.y = 7.5 + raiz.position.y;
+  tilt.x += (alvoTiltX - tilt.x) * .06; tilt.y += (alvoTiltY - tilt.y) * .06;
+  giro.rotation.set(rotX + tilt.x, rotY + tilt.y, 0);
+  // luz que passa
+  brilhoMat.uniforms.t.value = t;
+  const a = t * .9; varre.position.set(Math.cos(a) * 3.5, 1.5 * Math.sin(a * .7), 4.5); varre.intensity = atual === carta ? 4 : 22;
+  // troca
+  tFase += dt;
+  if (fase === "parado" && tFase > (atual === carta ? PARADO_LIVRO : PARADO)) {
+    proxima = mostraCarta ? novaPeca() : carta; mostraCarta = !mostraCarta;
+    escala(proxima, 0); giro.add(proxima); fase = "troca"; tFase = 0;
+  } else if (fase === "troca") {
+    const p = Math.min(tFase / TROCA, 1), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    escala(atual, 1 - e); atual.rotation.y = e * Math.PI;
+    escala(proxima, e); proxima.rotation.y = (e - 1) * Math.PI;
+    topo.intensity = 140 + Math.sin(p * Math.PI) * 140;
+    if (p >= 1) { giro.remove(atual); if (atual !== carta) atual.traverse(o => o.geometry && o.geometry.dispose()); atual.rotation.y = 0; atual = proxima; atual.rotation.y = 0; fase = "parado"; tFase = 0; }
+  }
+  renderer.render(cena, cam);
+}
+window._quadro = quadro;</script>
+</body>
+</html>
